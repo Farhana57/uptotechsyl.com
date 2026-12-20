@@ -1,0 +1,199 @@
+.team-section {
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 2.5rem;
+  overflow-x: clip;
+  scroll-margin-top: calc(var(--nav, 72px) + 16px);
+}
+
+.team-orbit-stage {
+  --orbit-size: min(680px, 94vw);
+  --radius: calc(var(--orbit-size) * 0.38);
+  --avatar-size: 124px;
+  --duration: 44s;
+  position: relative;
+  width: var(--orbit-size);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.team-orbit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 999px;
+  border: 1px dashed rgba(197, 242, 90, 0.3);
+  animation: team-orbit-spin var(--duration) linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .team-orbit-stage:hover .team-orbit,
+  .team-orbit-stage:hover .team-orbit__card {
+    animation-play-state: paused;
+  }
+}
+
+.team-orbit-stage:focus-within .team-orbit,
+.team-orbit-stage:focus-within .team-orbit__card {
+  animation-play-state: paused;
+}
+
+.team-orbit__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--angle))
+    translateY(calc(-1 * var(--radius)))
+    rotate(calc(-1 * var(--angle)));
+}
+
+.team-orbit__card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  animation: team-orbit-counter var(--duration) linear infinite;
+  will-change: transform;
+}
+
+.team-orbit__avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(197, 242, 90, 0.8);
+  background: #121512;
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.team-orbit__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.team-orbit__meta {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  width: max-content;
+  max-width: min(210px, 42vw);
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(12, 15, 12, 0.96);
+  border: 1px solid rgba(197, 242, 90, 0.45);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 20;
+}
+
+.team-orbit__name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f5f7f2;
+}
+
+.team-orbit__role {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: #c5f25a;
+}
+
+.team-orbit__card:hover .team-orbit__avatar,
+.team-orbit__card:focus-within .team-orbit__avatar {
+  transform: scale(1.06);
+  border-color: #c5f25a;
+  box-shadow: 0 0 0 6px rgba(197, 242, 90, 0.14);
+}
+
+.team-orbit__card:hover .team-orbit__meta,
+.team-orbit__card:focus-within .team-orbit__meta {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes team-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes team-orbit-counter {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.team-orbit__center {
+  position: absolute;
+  z-index: 5;
+  width: clamp(84px, 21%, 144px);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(197, 242, 90, 0.16), rgba(12, 15, 12, 0.94) 72%);
+  border: 1px solid rgba(197, 242, 90, 0.4);
+  pointer-events: none;
+}
+
+.team-orbit__center img {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .team-orbit-stage {
+    --orbit-size: min(340px, calc(100vw - 32px));
+    --radius: calc(var(--orbit-size) * 0.34);
+    --avatar-size: 62px;
+    width: var(--orbit-size);
+    height: var(--orbit-size);
+    margin-inline: auto;
+  }
+
+  .team-orbit__center {
+    width: 72px;
+  }
+
+  .team-orbit__meta {
+    max-width: 150px;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .team-orbit__name {
+    font-size: 0.72rem;
+  }
+
+  .team-orbit__role {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-orbit,
+  .team-orbit__card {
+    animation: none;
+  }
+}
