@@ -442,8 +442,19 @@ export function Page() {
       <footer className="foot">
         <div className="wrap">
           <div className="foot__top">
-            <div className="foot__ask">
-              Questions first? Ask our founder, <Island name="founder" inline props={{}} />
+            <div className="foot__brand">
+              <img
+                src="/images/logo.png"
+                alt={`${site.name} logo`}
+                className="foot__logo"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="foot__ask">
+                Questions first? Ask our founder, <Island name="founder" inline props={{}} />
+              </div>
             </div>
             <a className="btn btn--accent" href="#enquiry">
               {site.mainAction}
@@ -477,9 +488,8 @@ export function Page() {
           </div>
           <Island name="wordmark" props={{}} className="foot__word" />
           <div className="foot__legal">
-            <span>&copy; 2026 {site.name}, {site.address.district}</span>
+            <span>&copy; 2025 {site.name}, {site.address.district}</span>
             <a href="/privacy.html">Privacy</a>
-            <a href="#top">Back to top &uarr;</a>
           </div>
         </div>
       </footer>
